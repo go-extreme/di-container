@@ -414,7 +414,7 @@ func (c *DIContainer) RegisterLazyWithName(name string, serviceType interface{},
 
 // RegisterConstructor registers a service with a constructor function
 func (c *DIContainer) RegisterConstructor(serviceType interface{}, constructor interface{}) error {
-	return c.register("", serviceType, nil, Singleton, nil, constructor)
+	return c.register(c.DefaultName(serviceType), serviceType, nil, Singleton, nil, constructor)
 }
 
 // RegisterConstructorWithName registers a named service with a constructor function
