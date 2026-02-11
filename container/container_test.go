@@ -487,7 +487,8 @@ func TestScopes(t *testing.T) {
 	if logger1 == logger2 {
 		t.Fatalf("Same instance across different scopes")
 	}
-
+	scope1.PrettyPrint()
+	scope2.PrettyPrint()
 	// Dispose scopes
 	scope1.Dispose()
 	scope2.Dispose()
@@ -982,6 +983,7 @@ func TestGetRegisteredServices(t *testing.T) {
 	if !foundRepository {
 		t.Fatalf("Repository service not found in registered services")
 	}
+	c.PrettyPrint()
 }
 
 // Test dispose
