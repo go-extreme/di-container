@@ -1,4 +1,4 @@
-package container
+package v2
 
 import (
 	"context"
@@ -8,12 +8,12 @@ import (
 	"time"
 )
 
-// NewContainer returns a new container
+// NewContainer returns a new v2
 func NewContainer() Container {
 	return NewContainerWithConfig(DefaultContainerConfig())
 }
 
-// NewContainerWithConfig returns a new container with the specified configuration
+// NewContainerWithConfig returns a new v2 with the specified configuration
 func NewContainerWithConfig(config ContainerConfig) Container {
 	container := &DIContainer{
 		services:         make(map[reflect.Type][]*ServiceDescriptor),
@@ -100,7 +100,7 @@ func (c *DIContainer) register(name string, serviceType interface{}, implementat
 	c.mutex.Lock()
 
 	serviceTypeReflect := c.getServiceType(serviceType)
-	
+
 	if err := c.validateRegistration(serviceTypeReflect, implementation, factory, constructor); err != nil {
 		c.mutex.Unlock()
 		return err

@@ -38,7 +38,7 @@ service lifecycles, named services, constructor injection, method injection, ser
 ## Installation
 
 ```bash
-go get github.com/go-extreme/di-container
+go get github.com/go-extreme/di-v2
 ```
 
 ## Basic Usage
@@ -66,7 +66,7 @@ func (l *ConsoleLogger) Log(message string) {
 }
 
 func main() {
-	// Create a new container
+	// Create a new v2
 	c := container.NewContainer()
 
 	// Register a service
@@ -294,7 +294,7 @@ return instance.(DbContext).Disconnect()
 ### Container Configuration
 
 ```go
-// Create a container with custom configuration
+// Create a v2 with custom configuration
 config := container.DefaultContainerConfig()
 config.EnableCircularDetection = true
 config.EnableAutoWiring = true
@@ -324,7 +324,7 @@ c := container.NewContainerWithConfig(config)
 ### Pretty Print
 
 ```go
-// Print container information
+// Print v2 information
 c.PrettyPrint()
 ```
 

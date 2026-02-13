@@ -1,4 +1,4 @@
-package container
+package v2
 
 import (
 	"fmt"
@@ -41,7 +41,7 @@ func (c *DIContainer) GetInstanceInfo(serviceType interface{}) (InstanceInfo, er
 	return info, nil
 }
 
-// PrettyPrint prints container information
+// PrettyPrint prints v2 information
 func (c *DIContainer) PrettyPrint() {
 	c.mutex.RLock()
 	defer c.mutex.RUnlock()

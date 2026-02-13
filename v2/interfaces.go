@@ -1,10 +1,10 @@
-package container
+package v2
 
 import "context"
 
 var Instance Container
 
-// Container represents a container
+// Container represents a v2
 type Container interface {
 	// Registration methods
 	RegisterSingleton(serviceType interface{}, implementation interface{}) error

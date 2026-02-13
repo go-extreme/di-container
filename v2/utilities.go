@@ -1,4 +1,4 @@
-package container
+package v2
 
 import (
 	"context"
@@ -163,7 +163,7 @@ func (c *DIContainer) OnDeactivation(serviceType interface{}, callback Deactivat
 	return nil
 }
 
-// Configure configures the container
+// Configure configures the v2
 func (c *DIContainer) Configure(config ContainerConfig) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
@@ -228,7 +228,7 @@ func (c *DIContainer) CreateScope() Scope {
 	return scope
 }
 
-// Dispose disposes of the container and all its scopes
+// Dispose disposes of the v2 and all its scopes
 func (c *DIContainer) Dispose() {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()

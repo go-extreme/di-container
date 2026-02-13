@@ -1,4 +1,4 @@
-package container
+package v2
 
 import (
 	"context"
@@ -589,7 +589,7 @@ func TestLifecycleHooks(t *testing.T) {
 		t.Fatalf("Activation hook not called")
 	}
 
-	// Dispose container to trigger deactivation
+	// Dispose v2 to trigger deactivation
 	c.Dispose()
 
 	// Check if deactivated
@@ -822,7 +822,7 @@ func TestContextAwareResolution(t *testing.T) {
 	time.Sleep(1 * time.Millisecond) // Ensure context expires
 	defer expiredCancel()
 
-	// This test is commented out because our container doesn't actually respect context cancellation yet
+	// This test is commented out because our v2 doesn't actually respect context cancellation yet
 	// It's included as a placeholder for future implementation
 	// Resolve with expired context
 	_, err = c.ResolveWithContext(expiredCtx, (*TestLogger)(nil))
@@ -867,7 +867,7 @@ func TestServiceValidation(t *testing.T) {
 		t.Fatalf("Failed to resolve valid service: %v", err)
 	}
 
-	// This test is commented out because our container doesn't fully implement validation yet
+	// This test is commented out because our v2 doesn't fully implement validation yet
 	// It's included as a placeholder for future implementation
 	/*
 		// Register invalid service
@@ -1003,7 +1003,7 @@ func TestDispose(t *testing.T) {
 		t.Fatalf("Failed to resolve disposable service: %v", err)
 	}
 
-	// Dispose container
+	// Dispose v2
 	c.Dispose()
 
 	// Check if service was disposed

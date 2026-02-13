@@ -1,4 +1,4 @@
-package container
+package v2
 
 // Tag names
 const (
@@ -25,10 +25,10 @@ const (
 
 // Event types
 const (
-	EventServiceRegistered  = "ServiceRegistered"
-	EventServiceResolved    = "ServiceResolved"
-	EventScopeCreated       = "ScopeCreated"
-	EventContainerDisposed  = "ContainerDisposed"
+	EventServiceRegistered = "ServiceRegistered"
+	EventServiceResolved   = "ServiceResolved"
+	EventScopeCreated      = "ScopeCreated"
+	EventContainerDisposed = "ContainerDisposed"
 )
 
 // Display strings
@@ -47,7 +47,7 @@ var (
 
 // Error messages
 const (
-	ErrMsgMustBeFunction                = "must be a function"
-	ErrMsgMustReturnAtLeastOneValue     = "must return at least one value"
-	ErrMsgLastReturnMustBeError         = "last return value must be error if it returns more than one value"
+	ErrMsgMustBeFunction            = "must be a function"
+	ErrMsgMustReturnAtLeastOneValue = "must return at least one value"
+	ErrMsgLastReturnMustBeError     = "last return value must be error if it returns more than one value"
 )

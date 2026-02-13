@@ -1,4 +1,4 @@
-package container
+package v2
 
 import (
 	_ "context"
@@ -54,7 +54,7 @@ type ActivationFunc func(instance interface{}) error
 // DeactivationFunc represents a function called when a service is deactivated
 type DeactivationFunc func(instance interface{}) error
 
-// ContainerConfig represents container configuration
+// ContainerConfig represents v2 configuration
 type ContainerConfig struct {
 	EnableAutoWiring         bool
 	EnableCircularDetection  bool
@@ -77,7 +77,7 @@ type ValidationRule struct {
 	Validator   func(instance interface{}) error
 }
 
-// DIContainer represents a DI container
+// DIContainer represents a DI v2
 type DIContainer struct {
 	Container
 	services         map[reflect.Type][]*ServiceDescriptor
@@ -98,7 +98,7 @@ type resolutionContext struct {
 // resolutionContextKey is a key for the resolution context in the context
 type resolutionContextKey struct{}
 
-// Event represents a container event
+// Event represents a v2 event
 type Event struct {
 	Type      string
 	ServiceID string
@@ -117,7 +117,7 @@ type InstanceInfo struct {
 	Metadata     map[string]interface{}
 }
 
-// DefaultContainerConfig returns the default container configuration
+// DefaultContainerConfig returns the default v2 configuration
 func DefaultContainerConfig() ContainerConfig {
 	return ContainerConfig{
 		EnableAutoWiring:         true,
