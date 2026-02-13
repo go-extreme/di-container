@@ -1,4 +1,4 @@
-package v2
+package di_container
 
 import (
 	"fmt"

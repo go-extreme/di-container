@@ -1,4 +1,4 @@
-module github.com/go-extreme/di-container
+module github.com/go-extreme/di-container/v2
 
 go 1.18
 

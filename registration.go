@@ -1,4 +1,4 @@
-package v2
+package di_container
 
 import (
 	"context"
@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// NewContainer returns a new v2
+// NewContainer returns a new container
 func NewContainer() Container {
 	return NewContainerWithConfig(DefaultContainerConfig())
 }
