@@ -1,7 +1,6 @@
 package di_container
 
 import (
-	"context"
 	"fmt"
 	"reflect"
 	"strings"
@@ -122,14 +121,6 @@ func (c *DIContainer) register(name string, serviceType interface{}, implementat
 	}
 
 	c.mutex.Unlock()
-
-	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
-	defer cancel()
-
-	if err := c.injectDependencies(ctx, reflect.ValueOf(descriptor.Instance)); err != nil {
-		return err
-	}
-
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

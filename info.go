@@ -47,11 +47,7 @@ func (c *DIContainer) PrettyPrint() {
 	defer c.mutex.RUnlock()
 
 	table := tablewriter.NewWriter(os.Stdout)
-	table.SetHeader(TableHeaderContainer)
-	table.SetAutoWrapText(false)
-	table.SetAutoFormatHeaders(true)
-	table.SetHeaderAlignment(tablewriter.ALIGN_LEFT)
-	table.SetAlignment(tablewriter.ALIGN_LEFT)
+	table.Header(TableHeaderContainer)
 
 	for _, descriptors := range c.services {
 		for _, descriptor := range descriptors {
@@ -111,11 +107,7 @@ func (s *ScopeImpl) PrettyPrint() {
 	defer s.mutex.RUnlock()
 
 	table := tablewriter.NewWriter(os.Stdout)
-	table.SetHeader(TableHeaderScope)
-	table.SetAutoWrapText(false)
-	table.SetAutoFormatHeaders(true)
-	table.SetHeaderAlignment(tablewriter.ALIGN_LEFT)
-	table.SetAlignment(tablewriter.ALIGN_LEFT)
+	table.Header(TableHeaderScope)
 
 	for key, instance := range s.instances {
 		info := s.parent.getInstanceInfo(instance)

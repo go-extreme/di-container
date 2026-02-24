@@ -25,6 +25,9 @@ type Container interface {
 	RegisterConstructor(serviceType interface{}, constructor interface{}) error
 	RegisterConstructorWithName(name string, serviceType interface{}, constructor interface{}) error
 
+	// Inject dependencies into existing instance
+	Inject(instance interface{}) error
+
 	// Resolution methods
 	Resolve(serviceType interface{}) (interface{}, error)
 	ResolveWithContext(ctx context.Context, serviceType interface{}) (interface{}, error)

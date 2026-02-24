@@ -33,6 +33,10 @@ func (c *DIContainer) createSingleton(ctx context.Context, descriptor *ServiceDe
 			descriptor.AccessCount++
 			descriptor.mutex.Unlock()
 		}
+		// Inject dependencies even for existing instances
+		if err := c.injectDependencies(ctx, reflect.ValueOf(instance)); err != nil {
+			return nil, err
+		}
 		return instance, c.runActivationCallbacks(instance, descriptor.OnActivate)
 	}
 
@@ -43,6 +47,10 @@ func (c *DIContainer) createSingleton(ctx context.Context, descriptor *ServiceDe
 			descriptor.AccessCount++
 		}
 		descriptor.mutex.Unlock()
+		// Inject dependencies even for existing instances
+		if err := c.injectDependencies(ctx, reflect.ValueOf(instance)); err != nil {
+			return nil, err
+		}
 		return instance, c.runActivationCallbacks(instance, descriptor.OnActivate)
 	}
 
@@ -52,7 +60,13 @@ func (c *DIContainer) createSingleton(ctx context.Context, descriptor *ServiceDe
 	} else if descriptor.Factory != nil {
 		instance, err = descriptor.Factory(c)
 	} else {
-		instance, err = c.createTransient(ctx, descriptor)
+		instance = descriptor.Implementation
+		if instance != nil {
+			if err = c.injectDependencies(ctx, reflect.ValueOf(instance)); err != nil {
+				descriptor.mutex.Unlock()
+				return nil, err
+			}
+		}
 	}
 
 	if err != nil {

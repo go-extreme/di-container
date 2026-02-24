@@ -3,6 +3,7 @@ package di_container
 import (
 	"context"
 	"reflect"
+	"unsafe"
 )
 
 // injectDependencies injects dependencies into an instance
@@ -40,11 +41,13 @@ func (c *DIContainer) injectDependencies(ctx context.Context, instance reflect.V
 	return c.injectPostConstruct(ctx, instance, instanceType)
 }
 
-func (c *DIContainer) injectField(ctx context.Context, fieldValue reflect.Value, field reflect.StructField) error {
-	if !fieldValue.CanSet() {
-		return nil
-	}
+// Inject injects dependencies into an existing instance
+func (c *DIContainer) Inject(instance interface{}) error {
+	ctx := withResolutionContext(context.Background(), &resolutionContext{stack: make([]string, 0)})
+	return c.injectDependencies(ctx, reflect.ValueOf(instance))
+}
 
+func (c *DIContainer) injectField(ctx context.Context, fieldValue reflect.Value, field reflect.StructField) error {
 	fieldType := field.Type
 	injectName := field.Tag.Get(TagName)
 
@@ -77,7 +80,14 @@ func (c *DIContainer) injectField(ctx context.Context, fieldValue reflect.Value,
 		return nil
 	}
 
-	fieldValue.Set(reflect.ValueOf(dependency))
+	// Use unsafe to set unexported fields
+	if fieldValue.CanSet() {
+		fieldValue.Set(reflect.ValueOf(dependency))
+	} else {
+		// Force set unexported field using unsafe
+		fieldValue = reflect.NewAt(fieldValue.Type(), unsafe.Pointer(fieldValue.UnsafeAddr())).Elem()
+		fieldValue.Set(reflect.ValueOf(dependency))
+	}
 	return nil
 }
 

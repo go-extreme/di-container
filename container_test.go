@@ -598,6 +598,35 @@ func TestLifecycleHooks(t *testing.T) {
 	}
 }
 
+func TestInjection(t *testing.T) {
+	config := DefaultContainerConfig()
+
+	c := NewContainerWithConfig(config)
+
+	type User struct {
+		Name string
+		Age  int
+	}
+
+	u := &User{Name: "John", Age: 30}
+	c.RegisterSingleton((*User)(nil), u)
+
+	type UserKey struct {
+		user *User `inject:"true"`
+	}
+
+	k := &UserKey{}
+	c.RegisterSingleton((*UserKey)(nil), k)
+
+	resolve, err := c.Resolve((*UserKey)(nil))
+	if err != nil {
+		return
+	}
+
+	fmt.Println(resolve)
+
+}
+
 // Test circular dependency detection
 func TestCircularDependencyDetection(t *testing.T) {
 	config := DefaultContainerConfig()
