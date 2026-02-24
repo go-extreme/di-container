@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	. "github.com/go-extreme/di-container/v2.1"
+	. "github.com/go-extreme/di-container/v3"
 )
 
 func TestInjection() {
